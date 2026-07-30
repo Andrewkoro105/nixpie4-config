@@ -29,6 +29,7 @@
           ./configuration.nix
           ./hardware-configuration.nix
           ./minecraft.nix
+          ./wifi.nix
           ./users_conf/andrewkoro105/conf.nix
           ./users_conf/root/conf.nix
           ./users_conf/hypoxie/conf.nix
