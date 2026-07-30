@@ -14,40 +14,52 @@
     enable = true;
     eula = true;
     openFirewall = true;
-    servers.random_gay_orgy = {
+    servers.random-gay-orgy-2 = {
       enable = true;
       autoStart = true;
 
       package = pkgs.fabricServers.fabric-1_21_1.override {
-        loaderVersion = "0.16.10";
+        loaderVersion = "0.19.2";
       }; # Specific fabric loader version
 
       serverProperties = {
         motd = "Мой сервер на NixOS и Raspberry Pi!";
         online-mode = false;
         max-players = 10;
-        view-distance = 6;
-        simulation-distance = 6;
-        difficulty = 4;                 # 1 - мирный, 2 - легкий, 3 - нормальный, 4 - сложный
-        gamemode = 1;                   # 0 - выживание, 1 - творческий, 2 - приключение, 3 - наблюдение
+        view-distance = 5;
+        simulation-distance = 5;
+        difficulty = 3;                 # 1 - мирный, 2 - легкий, 3 - нормальный, 4 - сложный
+        gamemode = 0;                   # 0 - выживание, 1 - творческий, 2 - приключение, 3 - наблюдение
       };
-
       jvmOpts = "-Xms1024M -Xmx4096M"; # Выделяем от 1 до 2 ГБ ОЗУ
 
+      operators = {
+        andrewkoro105 = {
+          uuid = "61baa246-0400-3b9d-8dc5-6c32730b0dbb";
+          level = 3;
+          bypassesPlayerLimit = true;
+        };
+      };
+      whitelist = {
+        andrewkoro105 = "61baa246-0400-3b9d-8dc5-6c32730b0dbb";
+	hedgeberrry = "2f517698-ad38-30c1-a0e2-6337933b25d0";
+        kirillcrokodile = "d51a3e56-f8ea-3ef5-9bea-469cc7d1a515";
+      };
       symlinks = {
+        world = "/srv/worlds/world";
         mods = pkgs.linkFarmFromDrvs "mods" (
           builtins.attrValues {
             Fabric-API = pkgs.fetchurl {
-              url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/9YVrKY0Z/fabric-api-0.115.0%2B1.21.1.jar";
-              sha512 = "e5f3c3431b96b281300dd118ee523379ff6a774c0e864eab8d159af32e5425c915f8664b1cd576f20275e8baf995e016c5971fea7478c8cb0433a83663f2aea8";
+              url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/IpaMcBLh/fabric-api-0.116.11%2B1.21.1.jar";
+              sha512 = "sha512-dWuMCG9MkR0BLy63DKeSrvBDlQOzG8UgJrgoMIcKlNRy3jDWGmoKmYjAK4Ri2cR6prqmzYTaHq8A7bdySbPEEw==";
             };
-            Backpacks = pkgs.fetchurl {
-              url = "https://cdn.modrinth.com/data/MGcd6kTf/versions/Ci0F49X1/1.2.1-backpacks_mod-1.21.2-1.21.3.jar";
-              sha512 = "6efcff5ded172d469ddf2bb16441b6c8de5337cc623b6cb579e975cf187af0b79291b91a37399a6e67da0758c0e0e2147281e7a19510f8f21fa6a9c14193a88b";
+            Architectury-API = pkgs.fetchurl {
+              url = "https://cdn.modrinth.com/data/lhGA9TYQ/versions/Wto0RchG/architectury-13.0.8-fabric.jar";
+              sha512 = "sha512-eiSgSBcyxVBLBzR9ZKKEPBDCnnSAGK+OX1hE5eovRRdDOIYjECXYI/kOsLAnHR+phJwn57DIFHbHN1P3nxkwKg==";
             };
             Random-Crafts = pkgs.fetchurl {
-              url = "https://cdn.modrinth.com/data/d4RW7cgE/versions/orZ2HzQP/random_crafts-1.2.0-neoforge-1.21.1.jar";
-              sha512 = "sha512-RsTUg7/z7kfLAn/8vFAZrr31CH52TGshF15gesCMu0xdpG+H4hCqjkZhVvpqhNH2wuGIPgzUQ3SY8+fGclVdQw==";
+              url = "https://cdn.modrinth.com/data/d4RW7cgE/versions/h4brEFij/random_crafts-1.2.0-fabric-1.21.1.jar";
+              sha512 = "sha512-OlJ0HMzJ1IxtAMxF74l8sLl6z0L5mt2jjgLKRqaiFch6zYf+fFWBIaP9IqwRr84zPAjPjTEmKdZXhaevPqRYzg==";
             };
           }
         );
