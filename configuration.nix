@@ -71,6 +71,7 @@
     dnsmasq
     iw
     lsof
+    btrfs-progs
   ];
  
   system.stateVersion = "26.05";

@@ -6,6 +6,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
+    filestash-nix.url = "github:matthewcroughan/filestash-nix";
   };
 
   outputs =
@@ -14,6 +15,7 @@
       nixpkgs,
       home-manager,
       nix-minecraft,
+      filestash-nix,
       ...
     }:
     {
@@ -23,6 +25,7 @@
           inherit 
             home-manager 
             nix-minecraft
+            filestash-nix
           ; 
         };
         modules = [
@@ -30,6 +33,8 @@
           ./hardware-configuration.nix
           ./minecraft.nix
           ./wifi.nix
+          ./nas.nix
+          filestash-nix.nixosModule
           ./users_conf/andrewkoro105/conf.nix
           ./users_conf/root/conf.nix
           ./users_conf/hypoxie/conf.nix
