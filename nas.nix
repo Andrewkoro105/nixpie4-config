@@ -1,12 +1,82 @@
 { config, pkgs, filestash-nix, ... }:
 let 
-  addres = "marinabo-nas.duckdns.org";
+  addres = "marinabo.duckdns.org";
   port = 3438;
   in_port = 8334;
-  dir = "/mnt/test_nas";
+  dir = "/mnt/nas";
 in
 {
-    virtualisation.oci-containers = {
+  users.groups.nas_users = {
+    members = [ "nobody" ];
+  };
+
+  fileSystems."/mnt/nas/raid" = {
+    device = "/dev/disk/by-uuid/0748066c-e8b7-4872-b145-56de027edfee";
+    fsType = "btrfs";
+    options = [ "defaults" "nofail" ]; # nofail — чтобы система загрузилась, если массив недоступен
+  };
+
+  fileSystems."/mnt/nas/1" = {
+    device = "/dev/disk/by-uuid/99150e4a-1178-483d-bc5a-1cfa081f135b";
+    fsType = "btrfs";
+    options = [ "defaults" "nofail" ]; # nofail — чтобы система загрузилась, если массив недоступен
+  };
+
+  # Включаем сам сервер Samba
+  services.samba = {
+    enable = true;
+    openFirewall = true; # Открываем нужные порты в фаерволе
+
+    settings = {
+      global = {
+        "workgroup" = "WORKGROUP";
+        "server string" = "nixos-share";
+        "netbios name" = "nixos-share";
+        "security" = "user";
+        # Разрешаем подключения только из локальной сети (замените 192.168.0. на свою подсеть)
+        "hosts allow" = "192.168.8. 127.0.0.1 localhost";
+        "hosts deny" = "0.0.0.0/0";
+        "guest account" = "nobody";
+        "map to guest" = "bad user"; # Гости без пароля будут отображаться как "nobody"
+      };
+
+      # Определяем нашу общую папку "nas"
+      "nas" = {
+        "path" = "${dir}";
+        "browseable" = "yes";
+        "read only" = "no";
+        "guest ok" = "yes";        # Разрешаем гостевой доступ (без пароля)
+        #"create mask" = "0644";
+        #"directory mask" = "0755";
+        "force user" = "nobody";   # Все операции выполняются от имени nobody
+        "force group" = "nas_users";  # Жёстко заставляем создавать файлы и папки с полными правами
+        "force create mode" = "0664";
+        "force directory mode" = "0775";
+  
+        # Убираем стандартные маски, чтобы они не конфликтовали
+        "create mask" = "0664";
+        "directory mask" = "0775";
+      };
+    };
+  };
+
+  # Служба, которая делает папку видимой в "Сетевом окружении" Windows
+  services.samba-wsdd = {
+    enable = true;
+    openFirewall = true;
+  };
+
+  # Опционально: Avahi для обнаружения в Linux-сетях (mDNS)
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    publish = {
+      enable = true;
+      userServices = true;
+    };
+  };
+   
+  virtualisation.oci-containers = {
     backend = "docker";
     containers.filestash = {
       image = "machines/filestash:latest";
@@ -21,6 +91,7 @@ in
         BUFFER_SIZE = "104857600";
         READ_TIMEOUT = "3600";
         WRITE_TIMEOUT = "3600";
+        ZIP_TIMEOUT = "3600";
         COMPRESSION_ENABLED = "false";
         ADMIN_PASSWORD = "$2b$05$RKSD5kwy3CahnRd.QMvWYOmESlZ7w/PctZiXg20jmSHx3isLKVokG";
       };

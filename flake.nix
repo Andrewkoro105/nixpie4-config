@@ -39,6 +39,7 @@
           ./users_conf/root/conf.nix
           ./users_conf/hypoxie/conf.nix
           ./users_conf/Georgii/conf.nix
+          ./users_conf/marinabo/conf.nix
         ];
       };
     };
