@@ -11,7 +11,7 @@
   
   # Minecraft server settings
   services.minecraft-servers = {
-    enable = true;
+    enable = false;
     eula = true;
     openFirewall = true;
     servers.random-gay-orgy-2 = {

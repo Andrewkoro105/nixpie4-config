@@ -53,7 +53,7 @@
               wpa_pairwise = "CCMP";
               rsn_pairwise = "CCMP";
               #auth_algs = 1;
-              ieee80211w = 0;
+              #ieee80211w = 0;
               # Отключаем проблемные HT-возможности
               #ht_capab = "[HT40-]";
             };
